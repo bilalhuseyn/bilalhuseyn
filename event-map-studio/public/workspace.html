@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Event Map Studio · Workspace</title>
+  <link rel="stylesheet" href="/css/styles.css">
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="https://unpkg.com/konva@9.3.6/konva.min.js"></script>
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "https://unpkg.com/three@0.160.0/build/three.module.js",
+      "three/addons/": "https://unpkg.com/three@0.160.0/examples/jsm/"
+    }
+  }
+  </script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="logo">Event Map Studio</div>
+    <div class="ws-meta">
+      <strong id="ws-name">—</strong>
+      <button id="invite-btn" type="button">Davet linkini kopyala</button>
+    </div>
+    <div class="presence" id="presence"></div>
+    <label class="username-label">
+      Adınız
+      <input type="text" id="user-name" placeholder="Adınız">
+    </label>
+  </header>
+
+  <div class="tabs">
+    <button class="tab active" data-view="2d">2D Harita</button>
+    <button class="tab" data-view="3d">3D Görünüm</button>
+  </div>
+
+  <main class="workspace">
+    <aside class="left-toolbar" id="toolbar-2d">
+      <h3>2D Araçları</h3>
+      <button data-tool="select" class="active">Seç / Taşı</button>
+      <button data-tool="rect">Dikdörtgen (Stand/Sahne)</button>
+      <button data-tool="circle">Daire (Bar/Stand)</button>
+      <button data-tool="text">Etiket</button>
+      <button data-tool="comment">Yorum Ekle</button>
+      <hr>
+      <label>Renk
+        <input type="color" id="color-2d" value="#f59e0b">
+      </label>
+      <label>Etiket metni
+        <input type="text" id="label-2d" placeholder="Sahne, Bar, ...">
+      </label>
+      <hr>
+      <button id="delete-2d" class="danger">Seçileni Sil</button>
+      <p class="hint">Nesneyi seçmek için "Seç"; sonra sürükleyerek taşı, köşelerden boyutlandır.</p>
+    </aside>
+
+    <aside class="left-toolbar hidden" id="toolbar-3d">
+      <h3>3D Araçları</h3>
+      <button data-tool3d="box">Kutu (Sahne/Stand)</button>
+      <button data-tool3d="cylinder">Silindir (Bar)</button>
+      <button data-tool3d="cone">Koni (Çadır)</button>
+      <button data-tool3d="plane">Platform (Pist)</button>
+      <button data-tool3d="comment">Yorum Ekle</button>
+      <hr>
+      <label>Renk
+        <input type="color" id="color-3d" value="#f59e0b">
+      </label>
+      <label>Etiket metni
+        <input type="text" id="label-3d" placeholder="Sahne, Bar, ...">
+      </label>
+      <hr>
+      <button id="delete-3d" class="danger">Seçileni Sil</button>
+      <p class="hint">Nesneye tıklayarak seç; TransformControls ile taşı. Boş alana tıklayıp sürükleyerek kamerayı döndür.</p>
+    </aside>
+
+    <section class="canvas-wrap">
+      <div id="stage-2d" class="stage active"></div>
+      <div id="stage-3d" class="stage"></div>
+    </section>
+
+    <aside class="right-comments">
+      <h3>Yorumlar</h3>
+      <div id="comments-empty" class="empty-hint">Henüz yorum yok. Soldaki "Yorum Ekle" aracıyla haritaya tıklayarak ilk yorumu bırak.</div>
+      <div id="comments-list"></div>
+    </aside>
+  </main>
+
+  <script src="/js/socket.js"></script>
+  <script src="/js/comments.js"></script>
+  <script src="/js/editor2d.js"></script>
+  <script type="module" src="/js/editor3d.js"></script>
+  <script src="/js/workspace.js"></script>
+</body>
+</html>

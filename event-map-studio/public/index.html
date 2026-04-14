@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Event Map Studio</title>
+  <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body class="landing">
+  <div class="card">
+    <h1>Event Map Studio</h1>
+    <p class="sub">Açık event'leriniz için gerçek zamanlı 2D ve 3D harita planlama, Figma tarzı yorum sistemiyle.</p>
+
+    <h2>Yeni workspace oluştur</h2>
+    <form id="create-form">
+      <input type="text" name="name" placeholder="Event adı (örn: Açık Hava Festivali)" required maxlength="120">
+      <button type="submit">Oluştur</button>
+    </form>
+
+    <h2>Mevcut workspace'e katıl</h2>
+    <form id="join-form">
+      <input type="text" name="id" placeholder="Workspace ID" required>
+      <input type="text" name="token" placeholder="Davet kodu" required>
+      <button type="submit">Katıl</button>
+    </form>
+
+    <p class="footnote">Workspace oluşturulduktan sonra aldığınız davet linkini event agency ekibine gönderin; aynı workspace'te 2D/3D haritayı görüp yorum ekleyebilirler.</p>
+  </div>
+
+  <script>
+    const createForm = document.getElementById('create-form');
+    const joinForm = document.getElementById('join-form');
+
+    createForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const name = createForm.name.value.trim();
+      if (!name) return;
+      const r = await fetch('/api/workspaces', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ name })
+      });
+      if (!r.ok) {
+        alert('Workspace oluşturulamadı.');
+        return;
+      }
+      const data = await r.json();
+      location.href = `/workspace.html?id=${encodeURIComponent(data.id)}&token=${encodeURIComponent(data.inviteToken)}`;
+    });
+
+    joinForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const id = joinForm.id.value.trim();
+      const token = joinForm.token.value.trim();
+      if (!id || !token) return;
+      location.href = `/workspace.html?id=${encodeURIComponent(id)}&token=${encodeURIComponent(token)}`;
+    });
+  </script>
+</body>
+</html>
