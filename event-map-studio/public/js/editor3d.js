@@ -108,6 +108,8 @@ function init() {
   // Tool buttons
   document.querySelectorAll('#toolbar-3d button[data-tool3d]').forEach((b) => {
     b.addEventListener('click', () => {
+      // Picking a primitive tool always cancels any armed asset.
+      if (window.AssetsUI) window.AssetsUI.disarm();
       currentTool = b.getAttribute('data-tool3d');
       document
         .querySelectorAll('#toolbar-3d button[data-tool3d]')
@@ -196,6 +198,14 @@ function onPointerDown(e) {
 
   setPointerFromEvent(e);
   raycaster.setFromCamera(pointer, camera);
+
+  // Armed asset takes precedence over the primitive tool palette.
+  if (AppState.armedAsset) {
+    const hits = raycaster.intersectObject(ground);
+    if (!hits.length) return;
+    placeArmedAsset(AppState.armedAsset, hits[0].point);
+    return;
+  }
 
   if (currentTool) {
     const hits = raycaster.intersectObject(ground);
@@ -302,6 +312,20 @@ function onPointerDown(e) {
 
   selectedMesh = null;
   transform.detach();
+}
+
+function placeArmedAsset(asset, p) {
+  const d3 = asset.d3 || {};
+  const obj = {
+    color: asset.color || '#f59e0b',
+    label: asset.name || '',
+    rotation: 0,
+    ...d3,
+    x: p.x,
+    z: p.z
+  };
+  if (obj.y === undefined) obj.y = 0;
+  AppState.socket.emit('object:add', { view: '3d', object: obj });
 }
 
 function addObject(o) {

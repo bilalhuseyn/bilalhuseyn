@@ -20,3 +20,16 @@ document.querySelectorAll('.tab').forEach((tab) => {
     }, 30);
   });
 });
+
+// Right sidebar tab switching (Assets / Comments).
+document.querySelectorAll('.right-tab').forEach((btn) => {
+  btn.addEventListener('click', () => {
+    const target = btn.dataset.panel;
+    document.querySelectorAll('.right-tab').forEach((b) => {
+      b.classList.toggle('active', b === btn);
+    });
+    document.querySelectorAll('.panel-pane').forEach((p) => {
+      p.classList.toggle('active', p.id === target + '-pane');
+    });
+  });
+});

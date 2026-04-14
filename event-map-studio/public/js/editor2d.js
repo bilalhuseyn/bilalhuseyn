@@ -48,6 +48,8 @@
     // Tool buttons
     document.querySelectorAll('#toolbar-2d button[data-tool]').forEach((b) => {
       b.addEventListener('click', () => {
+        // Picking a primitive tool always cancels any armed asset.
+        if (window.AssetsUI) window.AssetsUI.disarm();
         AppState.selectedTool = b.getAttribute('data-tool');
         document
           .querySelectorAll('#toolbar-2d button[data-tool]')
@@ -165,6 +167,13 @@
   }
 
   function handleStageClick(e) {
+    // Armed asset takes precedence over the left-toolbar primitive tool.
+    if (AppState.armedAsset) {
+      const pos = stage.getPointerPosition();
+      if (pos) placeArmedAsset(AppState.armedAsset, pos);
+      return;
+    }
+
     const tool = AppState.selectedTool;
 
     if (tool === 'select') {
@@ -232,6 +241,37 @@
       };
     }
 
+    if (object) {
+      AppState.socket.emit('object:add', { view: '2d', object });
+    }
+  }
+
+  function placeArmedAsset(asset, pos) {
+    const d2 = asset.d2 || {};
+    const base = {
+      color: asset.color || '#f59e0b',
+      label: asset.name || '',
+      rotation: 0
+    };
+    let object = null;
+    if (d2.type === 'rect') {
+      object = {
+        ...base,
+        type: 'rect',
+        w: d2.w,
+        h: d2.h,
+        x: pos.x - d2.w / 2,
+        y: pos.y - d2.h / 2
+      };
+    } else if (d2.type === 'circle') {
+      object = {
+        ...base,
+        type: 'circle',
+        r: d2.r,
+        x: pos.x,
+        y: pos.y
+      };
+    }
     if (object) {
       AppState.socket.emit('object:add', { view: '2d', object });
     }

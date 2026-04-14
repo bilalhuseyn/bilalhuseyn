@@ -79,14 +79,25 @@
       <div id="stage-3d" class="stage"></div>
     </section>
 
-    <aside class="right-comments">
-      <h3>Yorumlar</h3>
-      <div id="comments-empty" class="empty-hint">Henüz yorum yok. Soldaki "Yorum Ekle" aracıyla haritaya tıklayarak ilk yorumu bırak.</div>
-      <div id="comments-list"></div>
+    <aside class="right-panel">
+      <div class="right-tabs">
+        <button type="button" class="right-tab active" data-panel="assets">Asset'ler</button>
+        <button type="button" class="right-tab" data-panel="comments">Yorumlar</button>
+      </div>
+      <div class="right-panel-body">
+        <div id="assets-pane" class="panel-pane active"></div>
+        <div id="comments-pane" class="panel-pane">
+          <h3>Yorumlar</h3>
+          <div id="comments-empty" class="empty-hint">Henüz yorum yok. Soldaki "Yorum Ekle" aracıyla haritaya tıklayarak ilk yorumu bırak.</div>
+          <div id="comments-list"></div>
+        </div>
+      </div>
     </aside>
   </main>
 
   <script src="/js/socket.js"></script>
+  <script src="/js/assets.js"></script>
+  <script src="/js/assets-ui.js"></script>
   <script src="/js/comments.js"></script>
   <script src="/js/editor2d.js"></script>
   <script type="module" src="/js/editor3d.js"></script>
