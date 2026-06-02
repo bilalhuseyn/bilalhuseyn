@@ -10,10 +10,10 @@ from message_store import store_message
 
 client = TelegramClient("session", TELEGRAM_API_ID, TELEGRAM_API_HASH)
 
-MONITORED_GROUPS: list[int] = []
+MONITORED_GROUPS = ["kodu_group"]
 
 
-@client.on(events.NewMessage(chats=MONITORED_GROUPS if MONITORED_GROUPS else None))
+@client.on(events.NewMessage(chats=MONITORED_GROUPS))
 async def handler(event):
     if not event.is_group and not event.is_channel:
         return
